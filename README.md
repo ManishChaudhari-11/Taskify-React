@@ -1,46 +1,50 @@
-# Getting Started with Create React App
+# Taskify
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A drag-and-drop to-do app built with React and TypeScript.
 
-## Available Scripts
+**[Open the live demo](https://manishchaudhari-11.github.io/Taskify-React/)**
 
-In the project directory, you can run:
+![Taskify with three active tasks and one completed task](docs/screenshot.png)
 
-### `npm start`
+## What it does
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- Add, edit and delete tasks.
+- Drag tasks between the Active and Completed columns, or up and down to reorder them.
+- Click the tick to cross a task out without moving it. Click it again to undo.
+- Use it on a phone: the columns stack on narrow screens.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Tasks live in memory only, so refreshing the page clears them.
 
-### `npm test`
+## Built with
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- React 18 and TypeScript, set up with Create React App
+- [react-beautiful-dnd](https://github.com/atlassian/react-beautiful-dnd) for drag and drop
+- react-icons for the icons, and plain CSS on top of Bootstrap's base styles
+- GitHub Actions and GitHub Pages for hosting
 
-### `npm run build`
+## Run it locally
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+You need Node.js (the deployment uses version 22).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/ManishChaudhari-11/Taskify-React.git
+cd Taskify-React
+npm ci
+npm start
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The app opens at <http://localhost:3000>. `npm run build` writes a production build to `build/`.
 
-### `npm run eject`
+## How the code is organised
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+| File | Role |
+| --- | --- |
+| `src/App.tsx` | Holds the two task lists and handles what happens when a drag ends |
+| `src/components/InputField.tsx` | The form for adding a task |
+| `src/components/TodoList.tsx` | The two columns, each a drop area |
+| `src/components/SingleTodo.tsx` | One draggable task, with edit, delete and done |
+| `src/components/model.tsx` | The `Todo` type |
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Deployment
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+Every push to `master` builds the app and publishes it to GitHub Pages through [`deploy.yml`](.github/workflows/deploy.yml). Pull requests are built but not published.
